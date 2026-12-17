@@ -1,11 +1,18 @@
 {
-  "name": "NEXORA — Personal Operating System",
+  "name": "NEXORA \u2014 Personal Operating System",
   "short_name": "NEXORA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",
   "theme_color": "#111827",
-  "description": "A personal dashboard for tasks, habits, goals and finances.",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "description": "Personal planner, tasks, goals, finance and reminders",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
