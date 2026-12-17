@@ -1,19 +1,15 @@
-# NEXORA v2 — Planner & Reports
+# NEXORA — fixed deployment package
 
-Includes all existing NEXORA modules plus:
-- Planner with visual timeline and a 24-hour hourly table.
-- Schedule entries for tasks, appointments, attendance, renewals, payments and follow-ups.
-- Date and time, start/end, and reminder lead time.
-- On-device notifications while the app is open and permission is granted.
-- Service-worker Web Push event handlers for a future backend.
-- Distinct reports for Tasks, Habits, Goals, Finance, Assets/Liabilities, Planner, and overall.
-- Word-compatible DOC export, browser Print / Save as PDF, plus CSV and JSON exports.
+This package fixes a JavaScript startup error that prevented the interface from rendering. It keeps the Planner, reminders, section reports, Word export, print-to-PDF, CSV and JSON backup features.
 
-## Deploy
-Extract this ZIP and upload the CONTENTS of the `NEXORA` folder to the root of `vamshiarts/Nexora` on branch `main`, replacing existing files. Do not upload a nested NEXORA folder.
+## Update the existing GitHub repository
+1. Download and extract this ZIP.
+2. Open `vamshiarts/Nexora` on GitHub and make sure you are on the `main` branch.
+3. Upload the **contents** of the extracted folder to the repository root (not the folder itself).
+4. Replace the existing `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, and `README.md` when GitHub asks.
+5. Commit the changes to `main`.
+6. Wait for GitHub Pages to finish deploying, then open `https://vamshiarts.github.io/Nexora/` and refresh.
 
-## Reminder reliability
-Local reminders are checked while the app is open. Android/Chrome may suspend the page when closed or sleeping; exact-time background reminders are not guaranteed. Cloud push requires a separate backend with VAPID keys, subscription storage, scheduling and push sending. The service worker can display incoming push messages, but this static GitHub Pages app does not itself send or schedule cloud pushes.
+The startup fix removes references to two report-export function names that did not exist. Those references caused a `ReferenceError` before `nav()` and `render()` could run, explaining the blank page.
 
-## Data
-Existing local browser data is preserved by the localStorage data migration. Export a JSON backup before replacing files. No cloud sync or encryption-at-rest is provided.
+Data remains in this browser's local storage. Export a JSON backup before changing versions or clearing site data.

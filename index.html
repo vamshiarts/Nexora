@@ -122,7 +122,8 @@ async function unlock(){if(await sha($('#pinInput').value)===localStorage.getIte
 $('#unlock').onclick=unlock;$('#pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});$('#lockBtn').onclick=lockNow;$('#backupBtn').onclick=backup;
 ['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>last=Date.now(),{passive:true}));setInterval(()=>{if(localStorage.getItem('nexora_pin')&&Date.now()-last>(d.settings.lockMins||5)*60000&&!$('#lock').classList.contains('show'))lockNow()},12000);
 d={...blank(),...JSON.parse(localStorage.getItem('nexora_data')||'{}')};d.schedule=d.schedule||[];
-Object.assign(window,{openSchedule,finishSchedule,wordReport,pdfReport,enableNotifications,go,taskDone,del,openForm,closeModal,logHabit,showHistory,archive,pay,report,backup,csv,restore,savePin,lockNow,unlock,downloadReportWord,printReportPDF});
+// Expose only functions that are actually defined. Keep the page boot sequence running.
+Object.assign(window,{openSchedule,finishSchedule,wordReport,pdfReport,enableNotifications,go,taskDone,del,openForm,closeModal,logHabit,showHistory,archive,pay,report,backup,csv,restore,savePin,lockNow,unlock});
 nav();render();checkLocalReminders();setInterval(checkLocalReminders,30000);if(localStorage.getItem('nexora_pin'))$('#lock').classList.add('show');
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
