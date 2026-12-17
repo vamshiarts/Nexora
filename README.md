@@ -1,37 +1,30 @@
 # NEXORA — Your Personal Operating System
 
-A mobile-first Progressive Web App starter designed for GitHub Pages.
+A mobile-first Progressive Web App for GitHub Pages. Data is stored in the browser's local storage on the device.
 
-## Deploy to GitHub Pages
-1. Create a GitHub repository named `nexora` (or any name).
-2. Upload all files from this folder to the repository root.
-3. Open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then Save.
-6. Wait for the published URL. Open it in Chrome on Android.
-7. Chrome menu → **Install app** or **Add to Home screen**.
-
-If the repository is named `username.github.io`, the site URL is at the root. For a project repository, GitHub Pages handles the project path because all asset links are relative.
+## Deploy / update on GitHub Pages
+1. Extract this ZIP.
+2. Upload **all files inside the `NEXORA` folder** to the root of your existing `Nexora` GitHub repository, replacing the old `index.html` and adding/replacing `manifest.webmanifest`, `icon.svg`, and `sw.js`.
+3. Commit the changes to the `main` branch.
+4. Open **Settings → Pages** and confirm deployment from `main` / root.
+5. Open the published site in Chrome. Refresh once; if an older cached version appears, close the app and reload after clearing the site's cached data.
 
 ## Included
-- Dashboard with net worth, assets, liabilities and cash-flow snapshot
-- Tasks and recurring daily habits
-- Goals, subgoals and progress updates
-- Income, expenses and loan / EMI payment records
-- Assets and liabilities
-- Date-range report summary
-- JSON backup / restore and CSV export
-- Optional PIN screen lock
-- Offline cache / installable PWA
-- Daily built-in quote rotation
+- Home dashboard and daily quote
+- Tasks, recurring habits, goals and subgoals
+- Finance transactions and loan payments
+- Assets, liabilities and net-worth summary
+- Edit existing tasks, habits, goals, transactions, assets and liabilities
+- Date-range report with Word export and browser print-to-PDF
+- JSON backup/restore and CSV exports
+- Optional PIN lock and offline PWA cache
 
-## Important limitations in this starter
-- Data is stored in the browser's local storage on this device and browser profile. It does not automatically sync across devices.
-- Export JSON backups regularly. Clearing browser/site data can erase records.
-- PIN is an access lock only; the stored data is not encrypted. Do not store highly sensitive credentials or account numbers.
-- Habit-to-goal linking currently aggregates recorded habit quantities into the linked goal. For a goal with a different period or unit, configure matching units and targets.
-- Loan payment entry reduces liability by the principal portion and records the total payment as an expense. Review your accounting treatment before relying on reports.
-- This starter does not connect to banks, send notifications, or provide biometric authentication.
+## Report exports
+- **Word:** downloads a Word-compatible `.doc` report.
+- **PDF:** opens the browser print dialog. Choose **Save as PDF** (on Android Chrome: printer/destination → Save as PDF).
 
-## Next recommended development phase
-Add IndexedDB + encrypted local vault, full transaction-to-account/project relationships, proper period-aware goal rollups, detailed loan amortization schedules, recurring task scheduling, and optional cloud sync.
+## Important limitations
+- Data remains in this browser profile on this device. It does not sync across devices or connect to banks.
+- Export JSON backups regularly. Clearing browser/site data may erase records.
+- The PIN is an access lock, not database encryption. Do not store passwords or sensitive credentials.
+- Word export is a Word-compatible HTML `.doc`; PDF uses the browser's built-in print-to-PDF function.
