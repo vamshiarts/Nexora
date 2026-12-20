@@ -20,3 +20,6 @@ NEXORA is a mobile-first personal operating system for tasks, hourly planning, r
 
 ## Data
 App records are stored locally in the browser. Export a JSON backup regularly. Browser notifications require permission and may not fire reliably when the browser/PWA is fully closed; this version does not create native Android clock alarms.
+
+
+V3.3.2 icon refresh: the Android launcher icon uses the new versioned 192px and 512px PNG files in the manifest. The app header intentionally remains text-only. After deploying, remove the old NEXORA home-screen shortcut/app and install it again from Chrome to replace Android launcher icon metadata.

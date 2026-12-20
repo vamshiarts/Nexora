@@ -5,9 +5,20 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6fa",
+  "background_color": "#111827",
   "theme_color": "#111827",
   "icons": [
-    {"src": "./nexora-va-logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "./nexora-app-icon-332-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./nexora-app-icon-332-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
