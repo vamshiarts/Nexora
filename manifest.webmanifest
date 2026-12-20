@@ -1,13 +1,13 @@
 {
-  "name": "NEXORA — Your Personal Operating System",
+  "name": "NEXORA — Your Personal Operating System by Vamshi Arts",
   "short_name": "NEXORA",
-  "description": "Personal planning, reminders, goals and finance tracker.",
+  "description": "Personal planning, reminders, goals and finance tracker by Vamshi Arts.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",
   "theme_color": "#111827",
   "icons": [
-    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "./nexora-va-logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable"}
   ]
 }

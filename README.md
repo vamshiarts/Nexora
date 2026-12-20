@@ -1,17 +1,22 @@
-# NEXORA v3.2 — habit progress update
+# NEXORA V3.3 — by Vamshi Arts
 
-Upload all five files in this folder to the root of the existing GitHub Pages repository, replacing the previous versions. Keep the existing repository and browser storage.
+NEXORA is a mobile-first personal operating system for tasks, hourly planning, reminders, habits, goals, finance, assets and liabilities.
 
-## Progress rules
-- Today, this week, this month and overall use the same calculation: earned habit completion divided by expected active habit instances.
-- Each habit instance contributes from 0% to 100%, based on its recorded value versus its target.
-- Habits are counted only from their created date through their archive date (if archived).
-- A goal measured in days and linked to habits can automatically calculate fractional goal-days or fully completed days. Choose the counting mode in the goal editor.
-- Fractional-day mode: a day with 4 of 7 linked habits fully recorded contributes 4/7 of a goal-day.
-- Full-day mode: a day contributes one goal-day only when all linked habits are fully completed.
+## V3.3 updates
+- Added the VA triangle mark with Core Orbit, Ascend, North Star and Life Matrix symbols as the app identity.
+- Added “by Vamshi Arts” to the header and About NEXORA.
+- Task entries with a start time now create/update a linked Planner schedule record. Editing the task updates that schedule record; removing its time removes the linked schedule entry.
+- Planner Schedule entries of type “Task” also create a linked task record.
+- Fixed hourly planner display so activities appear in every hour they overlap, including half-hour start times.
+- Uses the device's local calendar date (India/IST when the device timezone is set to India) instead of UTC date strings.
+- Checks for midnight rollover every 30 seconds and refreshes the current-day view at 00:00 local time.
+- Updated service-worker cache version so GitHub Pages can receive the new app files.
 
-## Data safety
-NEXORA stores data in this browser's local storage. Export a JSON backup before replacing files. Do not clear site data. This update does not intentionally reset existing records.
+## Deploy to GitHub Pages
+1. Extract this ZIP.
+2. Upload **all files inside `NEXORA_V3`** to the repository root (not the containing folder).
+3. Commit the changes to the branch/folder configured in GitHub Pages.
+4. Open the Pages URL. If an older version remains, close the installed PWA/browser tab, then reopen the site after the service worker updates. If needed, clear the site's cached data once.
 
-## Notifications
-Browser notifications remain subject to permission, device settings, and Android background restrictions.
+## Data
+App records are stored locally in the browser. Export a JSON backup regularly. Browser notifications require permission and may not fire reliably when the browser/PWA is fully closed; this version does not create native Android clock alarms.
