@@ -1,25 +1,31 @@
-# NEXORA V3.3 — by Vamshi Arts
+# NEXORA V3.4.0 — Your Personal Operating System by Vamshi Arts
 
-NEXORA is a mobile-first personal operating system for tasks, hourly planning, reminders, habits, goals, finance, assets and liabilities.
-
-## V3.3 updates
-- Added the VA triangle mark with Core Orbit, Ascend, North Star and Life Matrix symbols as the app identity.
-- Added “by Vamshi Arts” to the header and About NEXORA.
-- Task entries with a start time now create/update a linked Planner schedule record. Editing the task updates that schedule record; removing its time removes the linked schedule entry.
-- Planner Schedule entries of type “Task” also create a linked task record.
-- Fixed hourly planner display so activities appear in every hour they overlap, including half-hour start times.
-- Uses the device's local calendar date (India/IST when the device timezone is set to India) instead of UTC date strings.
-- Checks for midnight rollover every 30 seconds and refreshes the current-day view at 00:00 local time.
-- Updated service-worker cache version so GitHub Pages can receive the new app files.
+A mobile-first Progressive Web App for personal planning, goals, tasks, habits, finance, assets, liabilities, reminders, ideas and media.
 
 ## Deploy to GitHub Pages
 1. Extract this ZIP.
-2. Upload **all files inside `NEXORA_V3`** to the repository root (not the containing folder).
-3. Commit the changes to the branch/folder configured in GitHub Pages.
-4. Open the Pages URL. If an older version remains, close the installed PWA/browser tab, then reopen the site after the service worker updates. If needed, clear the site's cached data once.
+2. Upload **all files inside `NEXORA_V3`** to the root of your existing `Nexora` repository (replace the older versions).
+3. Commit the changes to the `main` branch.
+4. In repository Settings → Pages, keep **Deploy from a branch**, `main`, and `/(root)`.
+5. Open `https://vamshiarts.github.io/Nexora/` after GitHub Pages finishes deploying.
+6. On Android Chrome, open the live URL, use Chrome menu → **Add to Home screen** / **Install app**.
 
-## Data
-App records are stored locally in the browser. Export a JSON backup regularly. Browser notifications require permission and may not fire reliably when the browser/PWA is fully closed; this version does not create native Android clock alarms.
+## V3.4 additions
+- Ideas & Notes: pinned notes, idea/plan type, status, target date, next action, steps and needs/resources.
+- Voice notes: record and play voice notes attached to ideas using the device microphone.
+- My Album: add and view photos, videos and audio. Media files are stored locally in IndexedDB; individual items can be downloaded or deleted.
+- Hybrid album approach: store media on this device and optionally save an external shared folder URL (for example a cloud-drive folder). Uploading to the cloud is manual in this release; this app does not directly upload to Google Drive/OneDrive.
+- Alarm engine: in-app sound, vibration, reminder overlay, snooze and dismiss; configurable alarm sound and volume; notification permission and diagnostics.
 
+## Alarm limitations — important
+- Local alarm checks run while the NEXORA page is open and active. Android/browser background throttling can delay alarms when the app is in the background.
+- Browser notifications may work in the background if permission is granted, but this build does **not** provide guaranteed scheduled alarms after the app is fully closed, the phone is restarted, or the browser is force-stopped.
+- Reliable closed-app push alerts require a push-notification backend and server-side scheduling, or a native Android app with Android alarm/notification APIs. This GitHub Pages-only build has no backend.
+- For best results, allow Chrome notifications, allow notifications for the installed NEXORA PWA, and review Android battery restrictions. Test sound from Settings while the app is open.
 
-V3.3.2 icon refresh: the Android launcher icon uses the new versioned 192px and 512px PNG files in the manifest. The app header intentionally remains text-only. After deploying, remove the old NEXORA home-screen shortcut/app and install it again from Chrome to replace Android launcher icon metadata.
+## Data and backup
+- Tasks, notes, settings and records are stored in browser localStorage.
+- Photos, videos and audio are stored separately in IndexedDB on this device. They are **not included** in the JSON data backup in this release. Download important media individually from My Album and keep a separate copy.
+- Clearing site data, uninstalling the PWA, or changing browser profile can remove local data and media. Export JSON backups regularly.
+- The PIN is an access lock, not encryption. Do not store passwords, bank credentials or other secrets.
+- This app does not connect to banks or cloud storage accounts.
