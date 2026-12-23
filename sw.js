@@ -1,4 +1,4 @@
-const CACHE='nexora-v343-routine-cache-fix';
+const CACHE='nexora-v344-routine-nav-fix';
 const FILES=['./','./index.html','./manifest.webmanifest','./nexora-app-icon-332-192.png','./nexora-app-icon-332-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nexora-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
