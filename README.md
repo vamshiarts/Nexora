@@ -1,4 +1,4 @@
-# NEXORA V3.4.0 — Your Personal Operating System by Vamshi Arts
+# NEXORA V3.4.2 — My Daily Routine
 
 A mobile-first Progressive Web App for personal planning, goals, tasks, habits, finance, assets, liabilities, reminders, ideas and media.
 
@@ -10,6 +10,15 @@ A mobile-first Progressive Web App for personal planning, goals, tasks, habits, 
 5. Open `https://vamshiarts.github.io/Nexora/` after GitHub Pages finishes deploying.
 6. On Android Chrome, open the live URL, use Chrome menu → **Add to Home screen** / **Install app**.
 
+## V3.4.2 additions
+- My Routine inside Planner, with Home Day and Field Day templates.
+- Editable activities, time blocks, ordering, per-activity alarms, task/goal/habit links and weekday/weekend recurrence.
+- Home Day nap setting (30 or 90 minutes); the later afternoon blocks adjust automatically for the 90-minute option.
+- Start, Complete, Skip and Reschedule actions, actual start/end capture, daily adherence and daily review notes.
+- Home dashboard Today’s Routine card with current/next activity, completion and up to three pending priority tasks.
+- Routine activity summaries are included in Planner/All reports for dates with saved routine records.
+- Routine data is added under the existing `nexora_data` object; existing task, finance, habit, goal, schedule and media stores are retained.
+
 ## V3.4 additions
 - Ideas & Notes: pinned notes, idea/plan type, status, target date, next action, steps and needs/resources.
 - Voice notes: record and play voice notes attached to ideas using the device microphone.
@@ -18,7 +27,7 @@ A mobile-first Progressive Web App for personal planning, goals, tasks, habits, 
 - Alarm engine: in-app sound, vibration, reminder overlay, snooze and dismiss; configurable alarm sound and volume; notification permission and diagnostics.
 
 ## Alarm limitations — important
-- Local alarm checks run while the NEXORA page is open and active. Android/browser background throttling can delay alarms when the app is in the background.
+- Routine and local alarm checks run while the NEXORA page is open and active; checks may be delayed by Android/browser background throttling. Android/browser background throttling can delay alarms when the app is in the background.
 - Browser notifications may work in the background if permission is granted, but this build does **not** provide guaranteed scheduled alarms after the app is fully closed, the phone is restarted, or the browser is force-stopped.
 - Reliable closed-app push alerts require a push-notification backend and server-side scheduling, or a native Android app with Android alarm/notification APIs. This GitHub Pages-only build has no backend.
 - For best results, allow Chrome notifications, allow notifications for the installed NEXORA PWA, and review Android battery restrictions. Test sound from Settings while the app is open.
